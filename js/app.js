@@ -1,4 +1,4 @@
-import { DEFAULT_STATE, PALETTES } from "./data.js";
+import { DEFAULT_STATE, PALETTES, FONTS } from "./data.js";
 import { loadState, saveState, resetState } from "./storage.js";
 
 const loaded = loadState();
@@ -7,7 +7,8 @@ let storageAvailable = loaded.available;
 let toastTimer;
 const $ = (selector, root=document) => root.querySelector(selector);
 const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-const pageNames = { brand:"БРЕНД", color:"ЦВЕТ" };
+const pageNames = { brand:"БРЕНД", color:"ЦВЕТ", type:"ТИПОГРАФИКА" };
+function fontFor(role){ return FONTS[state[`${role}FontId`]] || FONTS.cormorant; }
 function currentPalette(){ return PALETTES[state.paletteId] || PALETTES.herbarium; }
 
 function escapeHTML(value="") {
@@ -101,15 +102,44 @@ function contrastRatio(foreground,background){
   const a=lum(foreground),b=lum(background);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
 }
 
-function updateAll(){ applyTheme(); updateBrand(); renderPaletteCards(); }
+function updateTypography(){
+  const controls = [
+    ["heading-font","headingFontId"],["heading-weight","headingWeight"],["heading-size","headingSize"],
+    ["body-font","bodyFontId"],["body-weight","bodyWeight"],["body-size","bodySize"],
+    ["tech-font","techFontId"],["tech-weight","techWeight"],["tech-size","techSize"],
+    ["type-heading-text","typeHeading"],["type-body-text","typeBody"]
+  ];
+  controls.forEach(([id,key])=>{ const el=document.getElementById(id); if(el) el.value=state[key]; });
+  $("#heading-size-value").textContent=`${state.headingSize} px`;
+  $("#body-size-value").textContent=`${state.bodySize} px`;
+  $("#tech-size-value").textContent=`${state.techSize} px`;
+
+  const panel=$("#type-preview-panel");
+  panel.style.setProperty("--spec-heading-font",fontFor("heading").family);
+  panel.style.setProperty("--spec-heading-weight",state.headingWeight);
+  panel.style.setProperty("--spec-heading-size",`${state.headingSize}px`);
+  panel.style.setProperty("--spec-body-font",fontFor("body").family);
+  panel.style.setProperty("--spec-body-weight",state.bodyWeight);
+  panel.style.setProperty("--spec-body-size",`${state.bodySize}px`);
+  panel.style.setProperty("--spec-tech-font",fontFor("tech").family);
+  panel.style.setProperty("--spec-tech-weight",state.techWeight);
+  panel.style.setProperty("--spec-tech-size",`${state.techSize}px`);
+  $("#type-preview-heading").textContent=state.typeHeading || "Введите заголовок";
+  $("#type-preview-body").textContent=state.typeBody || "Введите основной текст";
+}
+
+function updateAll(){ applyTheme(); updateBrand(); renderPaletteCards(); updateTypography(); }
 
 $$(".nav-item[data-page]").forEach(button=>button.addEventListener("click",()=>setPage(button.dataset.page)));
 $$("[data-go]").forEach(button=>button.addEventListener("click",()=>setPage(button.dataset.go)));
 $$("[data-state]").forEach(control=>{
-  const eventName=(control.tagName==="TEXTAREA" || (control.tagName==="INPUT" && control.type==="text")) ? "input" : "change";
+  const eventName=(control.type==="range" || control.tagName==="TEXTAREA" || (control.tagName==="INPUT" && control.type==="text")) ? "input" : "change";
   control.addEventListener(eventName,()=>{
-    state[control.dataset.state]=control.value;
-    updateBrand();
+    const key=control.dataset.state;
+    const numeric=["headingWeight","headingSize","bodyWeight","bodySize","techWeight","techSize"].includes(key);
+    state[key]=numeric ? Number(control.value) : control.value;
+    if(["name","slogan","audience","goal","character"].includes(key)) updateBrand();
+    if(["headingFontId","headingWeight","headingSize","bodyFontId","bodyWeight","bodySize","techFontId","techWeight","techSize","typeHeading","typeBody"].includes(key)) updateTypography();
     persist();
   });
 });
