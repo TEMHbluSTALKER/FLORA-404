@@ -10,14 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-
-<body>
   <div class="app-shell" id="app-shell">
     <aside class="sidebar">
-            <a class="brand-lockup" href="#brand" aria-label="FLORA 404 — на главную" data-page-link="brand">
+      <a class="brand-lockup" href="#brand" aria-label="FLORA 404 — на главную" data-page-link="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"></circle><path d="M26 42V11M26 27C12 28 11 15 20 15c4 0 6 5 6 12ZM26 22c14 0 15-13 6-13-4 0-6 5-6 13ZM26 35c10 2 13-7 7-9-4-1-7 4-7 9Z"></path><path d="M6 26h6m28 0h6M26 4v6m0 32v6"></path></svg>
         </span>
@@ -26,22 +25,30 @@
 
       <div class="side-label">РАЗДЕЛЫ АРХИВА</div>
       <nav class="main-nav" aria-label="Основная навигация">
-        <button class="nav-item active" data-page="brand" type="button"><span class="nav-number">01</span><span>Бренд</span><span class="nav-arrow">↗</span></button> <button class="nav-item" data-page="color" type="button"><span class="nav-number">02</span><span>Цвет</span><span class="nav-arrow">↗</span></button> <button class="nav-item" data-page="type" type="button"><span class="nav-number">03</span><span>Типографика</span><span class="nav-arrow">↗</span></button> <button class="nav-item is-locked" type="button" disabled aria-disabled="true"><span class="nav-number">04</span><span>Применение</span><span class="nav-arrow">·</span></button> <button class="nav-item is-locked" type="button" disabled aria-disabled="true"><span class="nav-number">05</span><span>Итоговый брендбук</span><span class="nav-arrow">·</span></button>
+        <button class="nav-item active" data-page="brand"><span class="nav-number">01</span><span>Бренд</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="color"><span class="nav-number">02</span><span>Цвет</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="type"><span class="nav-number">03</span><span>Типографика</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="application"><span class="nav-number">04</span><span>Применение</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-page="brandbook"><span class="nav-number">05</span><span>Итоговый брендбук</span><span class="nav-arrow">↗</span></button>
       </nav>
-      
+
       <div class="sidebar-bottom">
         <div class="archive-status"><span class="status-dot"></span><span>АРХИВ ДОСТУПЕН</span></div>
         <p>Все изменения сохраняются<br>в текущем браузере.</p>
         <button class="text-button" id="reset-button" type="button">↺ Сбросить настройки</button>
       </div>
     </aside>
+
     <main class="main-area">
       <header class="topbar">
         <div class="breadcrumbs"><span>FLORA 404</span><span class="crumb-slash">/</span><span id="current-crumb">БРЕНД</span></div>
         <div class="topbar-right"><span class="mono-label">FIELD NOTES&nbsp; / &nbsp;№ 004</span><span class="topbar-line"></span><span class="live-indicator">LIVE PREVIEW</span></div>
       </header>
+
       <div class="storage-notice" id="storage-notice" role="status" hidden></div>
-            <section class="page-section active" id="page-brand" data-section="brand">
+
+      <!-- 01 BRAND -->
+      <section class="page-section active" id="page-brand" data-section="brand">
         <div class="page-heading">
           <div>
             <p class="eyebrow"><span>01</span> / ИДЕНТИФИКАЦИЯ</p>
@@ -92,7 +99,7 @@
         <div class="page-footer"><span>FLORA 404 / BRAND IDENTITY</span><button class="next-button" data-go="color">Перейти к цвету <b>↗</b></button></div>
       </section>
 
-
+      <!-- 02 COLOR -->
       <section class="page-section" id="page-color" data-section="color" hidden>
         <div class="page-heading">
           <div><p class="eyebrow"><span>02</span> / ХРОМАТИЧЕСКАЯ СИСТЕМА</p><h1>Цвет — это <em>среда.</em></h1><p class="intro">Три режима архива. Выберите палитру, чтобы изменить оформление примеров и макетов.</p></div>
@@ -128,7 +135,7 @@
         <div class="page-footer"><span>COLOR SYSTEM / 03 PALETTES</span><button class="next-button" data-go="type">Перейти к типографике <b>↗</b></button></div>
       </section>
 
-
+      <!-- 03 TYPOGRAPHY -->
       <section class="page-section" id="page-type" data-section="type" hidden>
         <div class="page-heading">
           <div><p class="eyebrow"><span>03</span> / ТИПОГРАФИЧЕСКАЯ СИСТЕМА</p><h1>Форма <em>звучания.</em></h1><p class="intro">Настройте характер текста. Изменения применяются к демонстрационным материалам и макетам.</p></div>
@@ -205,11 +212,66 @@
           </div>
         </div>
         <div class="type-note"><span>✳</span><p>В итоговом стиле рекомендуется использовать Cormorant Garamond для выразительных заголовков, Manrope для интерфейса и IBM Plex Mono для индексов и технических подписей.</p></div>
-        <div class="page-footer"><span>TYPOGRAPHY / 03 TYPEFACES</span><button class="next-button" type="button" disabled>Следующий этап — макеты <b>↗</b></button></div>
+        <div class="page-footer"><span>TYPOGRAPHY / 03 TYPEFACES</span><button class="next-button" data-go="application">Перейти к макетам <b>↗</b></button></div>
       </section>
 
+      <!-- 04 APPLICATION -->
+      <section class="page-section" id="page-application" data-section="application" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow"><span>04</span> / ПРИМЕНЕНИЕ</p><h1>Архив выходит <em>в мир.</em></h1><p class="intro">Проверьте фирменную систему на двух носителях. Выбранные параметры автоматически применяются к обоим макетам.</p></div>
+          <div class="heading-stamp"><span>OUTPUT</span><strong>02</strong><small>BRAND ASSETS</small></div>
+        </div>
+        <div class="application-toolbar">
+          <div><span class="toolbar-label">КОМПОЗИЦИЯ</span><div class="segmented-control"><button class="segment active" data-layout="herbarium" type="button">A / Гербарий</button><button class="segment" data-layout="dossier" type="button">B / Досье</button></div></div>
+          <div><label class="toolbar-label" for="specimen-select">ОБРАЗЕЦ</label><select id="specimen-select" data-state="specimenId"><option value="006">006 / Flora nullis</option><option value="001">001 / Filix vitrea</option><option value="002">002 / Umbra vorax</option><option value="003">003 / Orchis noctiluca</option><option value="004">004 / Radix levitas</option><option value="005">005 / Folium infinitum</option></select></div>
+        </div>
+        <div class="mockup-grid">
+          <article class="mockup-wrap"><div class="mockup-caption"><span>01 / POSTER</span><span>420 × 594 MM · A3</span></div><div class="poster-mockup" id="poster-mockup"></div></article>
+          <article class="mockup-wrap"><div class="mockup-caption"><span>02 / SOCIAL CARD</span><span>1080 × 1080 PX · 1:1</span></div><div class="social-mockup" id="social-mockup"></div></article>
+        </div>
+        <div class="final-panel">
+          <div><p class="eyebrow">FINAL DOCUMENT / BRAND GUIDELINES</p><h2>Соберите<br><em>брендбук.</em></h2><p>Проверьте, как выбранные параметры складываются в единую систему. Итоговый документ объединяет концепцию бренда, цвет, типографику, архивный образец и фирменные носители.</p><span class="local-note">Брендбук собирается из текущих настроек и обновляется автоматически.</span></div>
+          <div class="final-actions"><div class="final-stat"><strong>05</strong><span>РАЗДЕЛОВ</span></div><div class="final-stat"><strong>06</strong><span>СТРАНИЦ</span></div><div class="final-stat"><strong>02</strong><span>НОСИТЕЛЯ</span></div></div>
+        </div>
+        <div class="page-footer"><span>APPLICATION / BRAND OUTPUT</span><button class="next-button" data-go="brandbook">Просмотреть брендбук <b>↗</b></button></div>
+      </section>
+
+      <!-- 05 FINAL BRANDBOOK -->
+      <section class="page-section" id="page-brandbook" data-section="brandbook" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow"><span>05</span> / ИТОГОВЫЙ ДОКУМЕНТ</p>
+            <h1>Система обрела <em>форму.</em></h1>
+            <p class="intro">Здесь собраны все решения, выбранные в предыдущих разделах. Проверьте страницы брендбука и сохраните итоговый документ в PDF.</p>
+          </div>
+          <div class="heading-stamp"><span>DOCUMENT</span><strong>06</strong><small>BRAND GUIDELINES</small></div>
+        </div>
+
+        <div class="brandbook-toolbar">
+          <div>
+            <p class="eyebrow">LIVE DOCUMENT / 2026</p>
+            <h2><span id="brandbook-title">FLORA 404</span> <em>Brand Guidelines</em></h2>
+            <p>Предпросмотр обновляется автоматически при изменении названия, палитры, шрифтов или архивного образца.</p>
+          </div>
+          <button id="print-button" class="brandbook-print-button" type="button"><span>Печать / сохранить PDF</span><b>↗</b></button>
+        </div>
+
+        <div class="brandbook-preview-heading">
+          <div><p class="eyebrow">DOCUMENT PREVIEW</p><h2>Шесть страниц <em>фирменной системы.</em></h2></div>
+          <span class="brandbook-live"><i></i> АКТУАЛЬНАЯ ВЕРСИЯ</span>
+        </div>
+        <div id="brandbook-preview" class="brandbook-preview" aria-label="Предпросмотр итогового брендбука"></div>
+
+        <div class="brandbook-bottom-note">
+          <span class="eyebrow">EXPORT / PDF</span>
+          <p>Для сохранения выберите в окне печати формат A4 и параметр «Сохранить как PDF». Фоновые изображения и цвета рекомендуется оставить включёнными.</p>
+        </div>
+        <div class="page-footer"><span>BRAND GUIDELINES / 06 PAGES</span><button class="next-button" data-go="application">Вернуться к носителям <b>↗</b></button></div>
+      </section>
     </main>
   </div>
+
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
